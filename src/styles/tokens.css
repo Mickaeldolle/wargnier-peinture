@@ -1,0 +1,62 @@
+/* =========================================================================
+   Design tokens – Variante « Atelier »
+   (chaque variante graphique ne modifie que ce fichier et theme.css)
+   ========================================================================= */
+:root {
+  /* Couleurs */
+  --color-bg: #faf8f4;
+  --color-bg-alt: #f2eee6;
+  --color-surface: #ffffff;
+  --color-ink: #1d1d2b;
+  --color-ink-soft: #2c2c3d;
+  --color-text: #2b2a33;
+  --color-muted: #5f5b55;
+  --color-line: #e5ded1;
+  --color-accent: #a89775;        /* or du logo, usage décoratif / fonds */
+  --color-accent-strong: #75653f; /* version contrastée pour le texte */
+  --color-accent-light: #d9c9a6;
+  --color-on-accent: #1d1d2b;
+  --color-on-dark: #f6f3ee;
+  --color-on-dark-muted: #c9c4bb;
+  --color-success: #2f7d4f;
+  --color-error: #b3261e;
+
+  /* Nuancier du logo */
+  --swatch-1: #f7931e;
+  --swatch-2: #e3191b;
+  --swatch-3: #0a7cf0;
+  --swatch-4: #d925f2;
+  --swatch-5: #f5e10a;
+  --swatch-6: #3ccf12;
+
+  /* Typographie */
+  --font-display: 'Josefin Sans Variable', 'Josefin Sans', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-hero: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+  --fs-h2: clamp(1.9rem, 1.35rem + 2.2vw, 3rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --title-transform: none;
+  --title-weight: 650;
+  --title-tracking: -0.01em;
+  --eyebrow-tracking: 0.18em;
+
+  /* Espacements & formes */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --section-space: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-btn: 999px;
+  --shadow-sm: 0 1px 2px rgb(29 29 43 / 0.06), 0 2px 8px rgb(29 29 43 / 0.05);
+  --shadow: 0 10px 30px -12px rgb(29 29 43 / 0.25);
+  --shadow-lg: 0 30px 60px -25px rgb(29 29 43 / 0.35);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.7s;
+  --header-h: 76px;
+}

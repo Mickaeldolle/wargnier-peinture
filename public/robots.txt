@@ -1,11 +1,5 @@
-
 User-agent: *
 Allow: /
+Disallow: /realisation.html
 
-# Bloquer les fichiers inutiles pour le SEO
-Disallow: /src/js/
-Disallow: /src/style/
-Disallow: /*.json$
-
-# Crawl-delay (optionnel, pour éviter la surcharge)
-Crawl-delay: 1
+Sitemap: https://wargnierpeinture.fr/sitemap.xml
