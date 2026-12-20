@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/privaty.html", "destination": "/politique-confidentialite.html", "permanent": true },
+    { "source": "/privaty", "destination": "/politique-confidentialite.html", "permanent": true }
+  ]
+}

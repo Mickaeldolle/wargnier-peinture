@@ -8,7 +8,7 @@ export default defineConfig({
         main: './index.html',
         realisation: './realisation.html',
         legals: './legals.html',
-        privaty: './privaty.html'
+        confidentialite: './politique-confidentialite.html'
       },
     },
   },
