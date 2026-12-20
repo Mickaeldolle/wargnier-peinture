@@ -38,7 +38,7 @@
 
   <link rel="preload" as="image" type="image/avif" href="/img/salon-renove-1280.avif"
     imagesrcset="/img/salon-renove-640.avif 640w, /img/salon-renove-960.avif 960w, /img/salon-renove-1280.avif 1280w, /img/salon-renove-1920.avif 1920w"
-    imagesizes="100vw" fetchpriority="high">
+    imagesizes="(min-width: 1024px) 48vw, 100vw" fetchpriority="high">
 
   <script type="module" src="/src/js/home.js"></script>
 
@@ -192,7 +192,7 @@
       </nav>
       <div class="site-header__actions">
         <a class="site-header__phone" href="tel:+33619107375" aria-label="Appeler le 06 19 10 73 75">
-          <svg aria-hidden="true" viewBox="0&nbsp;0&nbsp;24&nbsp;24" width="18" height="18"><path fill="currentColor" d="M6.6&nbsp;10.8a15.1&nbsp;15.1&nbsp;0&nbsp;0&nbsp;0&nbsp;6.6&nbsp;6.6l2.2-2.2c.3-.3.7-.4&nbsp;1-.2&nbsp;1.1.4&nbsp;2.3.6&nbsp;3.6.6.6&nbsp;0&nbsp;1 .4&nbsp;1&nbsp;1V20c0 .6-.4&nbsp;1-1&nbsp;1A17&nbsp;17&nbsp;0&nbsp;0&nbsp;1&nbsp;3&nbsp;4c0-.6.4-1&nbsp;1-1h3.5c.6&nbsp;0&nbsp;1 .4&nbsp;1&nbsp;1&nbsp;0&nbsp;1.3.2&nbsp;2.5.6&nbsp;3.6.1.3&nbsp;0 .7-.2&nbsp;1l-2.3&nbsp;2.2Z"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
           <span>06&nbsp;19&nbsp;10&nbsp;73&nbsp;75</span>
         </a>
         <a class="btn btn--primary btn--sm site-header__cta" href="#contact">Devis gratuit</a>
@@ -223,9 +223,9 @@
   <main id="contenu">
     <section class="hero" aria-labelledby="hero-title">
       <picture class="hero__media">
-        <source type="image/avif" sizes="100vw"
+        <source type="image/avif" sizes="(min-width: 1024px) 48vw, 100vw"
           srcset="/img/salon-renove-640.avif 640w, /img/salon-renove-960.avif 960w, /img/salon-renove-1280.avif 1280w, /img/salon-renove-1920.avif 1920w">
-        <source type="image/webp" sizes="100vw"
+        <source type="image/webp" sizes="(min-width: 1024px) 48vw, 100vw"
           srcset="/img/salon-renove-640.webp 640w, /img/salon-renove-960.webp 960w, /img/salon-renove-1280.webp 1280w, /img/salon-renove-1920.webp 1920w">
         <img src="/img/salon-renove-1280.webp" width="1920" height="1080" fetchpriority="high" decoding="async"
           alt="Salon contemporain aux murs fraîchement repeints dans des tons clairs">
