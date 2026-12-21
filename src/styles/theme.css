@@ -424,8 +424,8 @@ h3 {
 }
 
 .clients img {
-  filter: grayscale(1);
-  opacity: 0.85;
+  filter: none;
+  opacity: 1;
 }
 
 .review__stars {
