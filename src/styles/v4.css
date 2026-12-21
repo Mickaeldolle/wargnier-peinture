@@ -23,7 +23,7 @@
 
 .hero__title {
   max-width: 11ch;
-  font-size: clamp(2.9rem, 0.6rem + 10.5vw, 8.6rem);
+  font-size: clamp(2.5rem, 0.8rem + 7vw, 6rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
   text-wrap: balance;
