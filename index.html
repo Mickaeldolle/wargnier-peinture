@@ -30,6 +30,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Salon rénové par Wargnier Peinture">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wargnier Peinture – Artisan peintre entre Reims et Soissons">
+  <meta name="twitter:description" content="Peinture intérieure et extérieure, sols, papier peint et vitrerie. Devis gratuit.">
+  <meta name="twitter:image" content="https://wargnierpeinture.fr/img/og-wargnier-peinture.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -170,6 +173,7 @@
 </head>
 
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header" data-header>
@@ -233,7 +237,7 @@
       <div class="hero__content container">
         <p class="eyebrow hero__eyebrow" data-hero-item>Artisan peintre · Marne &amp; Aisne</p>
         <h1 class="hero__title" id="hero-title" data-hero-item>
-          Peintre en bâtiment <span>entre Reims et Soissons</span>
+          <span class="w" style="--i:0"><span>Peintre</span></span> <span class="w" style="--i:1"><span>en</span></span> <span class="w" style="--i:2"><span>bâtiment</span></span> <span class="hero__place">entre Reims et Soissons</span>
         </h1>
         <p class="hero__lead" data-hero-item>
           Peinture intérieure et extérieure, sols, papier peint et vitrerie : je vous accompagne du conseil
@@ -249,6 +253,8 @@
           <li><strong>Particuliers</strong> &amp; professionnels</li>
         </ul>
       </div>
+      <div class="hero__light" aria-hidden="true"></div>
+      <a class="hero__cue" href="#approche" aria-label="Découvrir l'approche, défiler vers le bas"><span aria-hidden="true">Défiler</span><i aria-hidden="true"></i></a>
       <div class="swatches" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </section>
 
@@ -639,6 +645,11 @@
       </div>
     </section>
   </main>
+
+  <div class="mobile-bar" data-mobile-bar>
+    <a class="mobile-bar__call" href="tel:+33619107375" aria-label="Appeler le 06 19 10 73 75">Appeler</a>
+    <a class="mobile-bar__quote" href="#contact">Devis gratuit</a>
+  </div>
 
   <footer class="site-footer">
     <div class="container site-footer__grid">

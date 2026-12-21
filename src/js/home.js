@@ -5,6 +5,7 @@ import { initCommon } from './modules/common.js';
 import { initHeader } from './modules/header.js';
 import { initReveal } from './modules/reveal.js';
 import { initReviews } from './modules/reviews.js';
+import { initSignature } from './modules/signature.js';
 import { initContactForm } from './modules/contact.js';
 
 initCommon();
@@ -12,3 +13,4 @@ initHeader();
 initReviews();
 initReveal();
 initContactForm();
+initSignature();
