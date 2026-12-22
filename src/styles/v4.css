@@ -337,3 +337,51 @@
 [data-fallback] .contact-form__fallback { display: block; }
 .contact-form__submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
+/* Voile du hero : contraste du texte sur la photo, sous 1024 px */
+@media (max-width: 1023px) {
+  .hero::before {
+    background: linear-gradient(to top, rgb(17 17 24 / 0.96), rgb(17 17 24 / 0.92) 45%, rgb(17 17 24 / 0.82) 80%, rgb(17 17 24 / 0.5));
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__title { font-size: clamp(2.25rem, 10.25vw, 2.5rem); }
+  .hero__actions .btn--primary,
+  .menu-mobile__cta { justify-content: center; text-align: center; }
+}
+
+/* De 40 px (640) vers la taille tablette (768), sans saut */
+@media (min-width: 640px) and (max-width: 767px) {
+  .hero__title { font-size: calc(2.5rem + (100vw - 640px) * 0.2); }
+}
+
+@media (max-width: 359px) {
+  .hero__eyebrow { margin-bottom: 0.75rem; letter-spacing: 0.14em; }
+  .hero__title { margin-bottom: 1rem; }
+  .hero__lead { margin-bottom: 1.25rem; }
+  .hero__actions .btn--primary { letter-spacing: 0.02em; }
+  .contact__info a { font-size: 0.9rem; }
+}
+
+/* Écrans bas, ordinateur et tablette paysage */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hero { padding-top: calc(var(--header-h) + 1rem); }
+  .hero__title { font-size: 4.75rem; margin-bottom: 1rem; }
+  .hero__eyebrow { margin-bottom: 0.75rem; }
+  .hero__lead { margin-bottom: 1.25rem; }
+  .hero__actions { margin-bottom: 1.5rem; }
+  .hero .hero__facts { padding-top: 1rem; }
+  .hero__content { padding-bottom: 2rem; }
+}
+
+/* Téléphone en paysage : titre et bouton principal visibles à l'arrivée */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding-top: calc(var(--header-h) + 0.75rem); }
+  .hero__title { max-width: none; font-size: 2.25rem; margin-bottom: 0.75rem; }
+  .hero__title .hero__place { font-size: 0.45em; }
+  .hero__eyebrow { margin-bottom: 0.5rem; }
+  .hero__lead { margin-bottom: 1rem; font-size: 1rem; line-height: 1.5; }
+  .hero__actions { margin-bottom: 1.25rem; }
+  .hero__content { padding-bottom: 1.5rem; }
+}
+
