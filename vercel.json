@@ -1,0 +1,147 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/privaty.html",
+      "destination": "/politique-confidentialite.html",
+      "permanent": true
+    },
+    {
+      "source": "/privaty",
+      "destination": "/politique-confidentialite.html",
+      "permanent": true
+    },
+    {
+      "source": "/legals.html",
+      "destination": "/mentions-legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/legals",
+      "destination": "/mentions-legales.html",
+      "permanent": true
+    },
+    {
+      "source": "/couleur-salon.jpg",
+      "destination": "/img/salon-renove-1920.webp",
+      "permanent": true
+    },
+    {
+      "source": "/peinture-int.jpg",
+      "destination": "/img/peinture-interieure-1200.webp",
+      "permanent": true
+    },
+    {
+      "source": "/peinture-ext.jpg",
+      "destination": "/img/peinture-exterieure-1200.webp",
+      "permanent": true
+    },
+    {
+      "source": "/sol.jpg",
+      "destination": "/img/pose-sol-parquet-1200.webp",
+      "permanent": true
+    },
+    {
+      "source": "/papier-peint.jpg",
+      "destination": "/img/papier-peint-1000.webp",
+      "permanent": true
+    },
+    {
+      "source": "/vitrerie.jpg",
+      "destination": "/img/vitrerie-1024.webp",
+      "permanent": true
+    },
+    {
+      "source": "/contact3.jpg",
+      "destination": "/img/salon-contact-1564.webp",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-16.ico",
+      "destination": "/favicon.ico",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-32.ico",
+      "destination": "/favicon.ico",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-48.ico",
+      "destination": "/favicon.ico",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-180.ico",
+      "destination": "/apple-touch-icon.png",
+      "permanent": true
+    },
+    {
+      "source": "/favicon-192.ico",
+      "destination": "/icon-192.png",
+      "permanent": true
+    },
+    {
+      "source": "/robot.txt",
+      "destination": "/robots.txt",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "wargnier-peinture-v4.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}

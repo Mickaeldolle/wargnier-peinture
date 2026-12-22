@@ -1,0 +1,15 @@
+{
+  "name": "Wargnier Peinture",
+  "short_name": "Wargnier",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#111118",
+  "background_color": "#111118",
+  "display": "browser",
+  "lang": "fr"
+}
