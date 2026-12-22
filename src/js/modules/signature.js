@@ -72,6 +72,7 @@ export function initSignature() {
         map.get(en.target)?.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    map.forEach((_, sec) => io.observe(sec));
+    // Toutes les sections : celles sans lien (hero, approche…) effacent l'état actif.
+    document.querySelectorAll('main > section').forEach((sec) => io.observe(sec));
   }
 }
