@@ -346,8 +346,11 @@
 /* Voile du hero : contraste du texte sur la photo, sous 1024 px */
 @media (max-width: 1023px) {
   .hero::before {
-    background: linear-gradient(to top, rgb(17 17 24 / 0.96), rgb(17 17 24 / 0.92) 45%, rgb(17 17 24 / 0.82) 80%, rgb(17 17 24 / 0.5));
+    background: linear-gradient(to top, rgb(17 17 24 / 0.94), rgb(17 17 24 / 0.8) 45%, rgb(17 17 24 / 0.74) 80%, rgb(17 17 24 / 0.4));
   }
+  /* Textes plus clairs : le voile peut rester léger et la photo visible */
+  .hero__lead { color: #f0ece4; }
+  .hero__title .hero__place { color: var(--color-accent-light); }
 }
 
 @media (max-width: 639px) {
