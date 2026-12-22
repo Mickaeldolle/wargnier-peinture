@@ -63,8 +63,6 @@
       analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied',
       ad_personalization: 'denied', wait_for_update: 500
     });
-    gtag('js', new Date());
-    gtag('config', 'G-WCXBNF1RQV');
     window.axeptioSettings = {
       clientId: "6877feaf2b830ea0577f8d73",
       cookiesVersion: "wargnier-peinture-fr-EU",
@@ -75,24 +73,56 @@
         }
       }
     };
-    // Scripts tiers chargés à la première interaction (ou 3,5 s après le chargement)
-    // pour ne pas ralentir l'affichage de la page.
+    // Axeptio : chargé après la page, au repos et hors défilement (ou à la demande
+    // par « Gérer les cookies »). gtag.js : uniquement après un accord explicite.
     (function () {
-      var loaded = false;
-      var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
-      function load() {
-        if (loaded) return;
-        loaded = true;
-        events.forEach(function (e) { removeEventListener(e, load); });
-        ['https://static.axept.io/sdk.js', 'https://www.googletagmanager.com/gtag/js?id=G-WCXBNF1RQV']
-          .forEach(function (src) {
-            var s = document.createElement('script');
-            s.async = true; s.src = src;
-            document.head.appendChild(s);
-          });
+      var axeptio, analytics = false, lastScroll = 0;
+
+      function addScript(src) {
+        var s = document.createElement('script');
+        s.async = true; s.src = src;
+        document.head.appendChild(s);
+        return s;
       }
-      events.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
-      addEventListener('load', function () { setTimeout(load, 3500); });
+
+      window.loadAxeptio = function (onLoad, onError) {
+        if (!axeptio) {
+          axeptio = addScript('https://static.axept.io/sdk.js');
+          axeptio.addEventListener('load', function () { this.ready = true; });
+          axeptio.addEventListener('error', function () { axeptio.remove(); axeptio = null; });
+        }
+        if (onLoad) {
+          if (axeptio.ready) onLoad();
+          else axeptio.addEventListener('load', onLoad);
+        }
+        if (onError) axeptio.addEventListener('error', onError);
+      };
+
+      // On ne se fie pas au « consent update » de Consent Mode : le SDK Axeptio peut
+      // l'envoyer à « granted » sans choix du visiteur (projet sans bandeau).
+      window._axcb = window._axcb || [];
+      window._axcb.push(function (sdk) {
+        sdk.on('cookies:complete', function (choices) {
+          var mode = (choices && choices.$$googleConsentMode) || {};
+          var granted = choices && choices.$$completed !== false && mode.analytics_storage === 'granted';
+          if (analytics || granted) {
+            gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
+          }
+          if (!granted || analytics) return;
+          analytics = true;
+          gtag('js', new Date());
+          gtag('config', 'G-WCXBNF1RQV');
+          addScript('https://www.googletagmanager.com/gtag/js?id=G-WCXBNF1RQV');
+        });
+      });
+
+      function loadWhenCalm() {
+        if (Date.now() - lastScroll < 1000) return setTimeout(loadWhenCalm, 1000);
+        if (window.requestIdleCallback) requestIdleCallback(function () { window.loadAxeptio(); }, { timeout: 3000 });
+        else setTimeout(function () { window.loadAxeptio(); }, 200);
+      }
+      addEventListener('scroll', function () { lastScroll = Date.now(); }, { passive: true });
+      addEventListener('load', function () { setTimeout(loadWhenCalm, 2000); });
     })();
   </script>
 

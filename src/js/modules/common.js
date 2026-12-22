@@ -11,15 +11,43 @@ export function initYear() {
   });
 }
 
-/** Bouton « Gérer les cookies » : rouvre le panneau Axeptio s'il est chargé. */
+/** Bouton « Gérer les cookies » : ouvre le panneau Axeptio, en le chargeant au besoin. */
 export function initCookieSettings() {
+  const toPolicy = () => {
+    window.location.href = '/politique-confidentialite.html';
+  };
+  let pending = false;
+
   document.querySelectorAll('[data-cookie-settings]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (typeof window.openAxeptioCookies === 'function') {
         window.openAxeptioCookies();
-      } else {
-        window.location.href = '/politique-confidentialite.html';
+        return;
       }
+      if (!window.loadAxeptio) {
+        toPolicy();
+        return;
+      }
+      if (pending) return;
+      pending = true;
+
+      // Pas de panneau disponible (SDK bloqué, configuration non publiée) : page dédiée.
+      let timer = setTimeout(toPolicy, 8000);
+      const open = () => {
+        if (typeof window.openAxeptioCookies !== 'function') return;
+        clearTimeout(timer);
+        pending = false;
+        window.openAxeptioCookies();
+      };
+      window.loadAxeptio(() => {
+        if (!pending) return;
+        clearTimeout(timer);
+        timer = setTimeout(toPolicy, 2000);
+        window._axcb.push(open);
+      }, () => {
+        clearTimeout(timer);
+        toPolicy();
+      });
     });
   });
 }
