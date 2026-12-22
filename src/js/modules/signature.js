@@ -24,10 +24,17 @@ export function initSignature() {
   // Spot lumineux des cartes
   if (!reduce) {
     document.querySelectorAll('.service-card, .review, .step').forEach((el) => {
+      let raf = 0;
+      let last;
       el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--cx', `${e.clientX - r.left}px`);
-        el.style.setProperty('--cy', `${e.clientY - r.top}px`);
+        last = e;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--cx', `${last.clientX - r.left}px`);
+          el.style.setProperty('--cy', `${last.clientY - r.top}px`);
+          raf = 0;
+        });
       }, { passive: true });
     });
   }

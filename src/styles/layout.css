@@ -405,8 +405,8 @@
 
 @media (min-width: 900px) {
   .about__grid {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
   }
 
   .about__intro .section-title {
@@ -600,12 +600,14 @@
   object-fit: contain;
   filter: none;
   opacity: 1;
-  transition: filter 0.4s, opacity 0.4s;
 }
 
-.clients li:hover img {
-  filter: none;
-  opacity: 1;
+/* 9 : le fichier carré a deux bandes blanches, on les rogne sans déformer */
+.clients img.clients__logo--thevenin {
+  width: 81px;
+  height: auto;
+  aspect-ratio: 240 / 166;
+  object-fit: cover;
 }
 
 .reviews__grid {

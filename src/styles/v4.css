@@ -23,7 +23,7 @@
 
 .hero__title {
   max-width: 11ch;
-  font-size: clamp(2.5rem, 0.8rem + 7vw, 6rem);
+  font-size: clamp(2.75rem, 0.8rem + 7vw, 6rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -63,7 +63,7 @@
   animation: fade-up 1s var(--ease-out) 0.6s both;
 }
 
-/* Le masque global de V3 est remplacé par l'animation mot à mot */
+/* Pas d'animation globale sur le titre : il est animé mot à mot */
 .hero__title[data-hero-item] {
   animation: none;
 }
@@ -165,7 +165,8 @@
 
 /* ---------- Sections : hiérarchie ---------- */
 .section-title {
-  font-size: clamp(2rem, 1.1rem + 3.6vw, 4rem);
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 2.875rem);
+  text-wrap: balance;
 }
 
 .services__grid .service-card img {
@@ -216,11 +217,15 @@
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--color-border);
   transform: translateY(110%);
-  transition: transform 0.45s var(--ease-out);
+  visibility: hidden;
+  /* à la disparition : masquée (et hors tabulation) seulement après le glissement */
+  transition: transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
 }
 
 .mobile-bar.is-visible {
   transform: none;
+  visibility: visible;
+  transition: transform 0.45s var(--ease-out), visibility 0s;
 }
 
 .mobile-bar a {
@@ -264,8 +269,59 @@
     animation: none;
   }
   .hero__light::after { display: none; }
-  .mobile-bar { transition: none; }
+  .mobile-bar,
+  .mobile-bar.is-visible { transition: none; }
   .scroll-progress { display: none; }
 }
 
 .hero__eyebrow { margin-bottom: 1.4rem; }
+
+/* ---------- Mobile et tablette : lieu plus lisible, zones tactiles de 44 px ---------- */
+@media (max-width: 1023px) {
+  .hero__title .hero__place { font-size: 0.4em; }
+
+  .menu-mobile__phone,
+  .contact__info a,
+  .site-footer ul a,
+  .site-footer ul .link-button,
+  .site-footer p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .menu-mobile__phone { justify-content: center; flex-shrink: 0; }
+  .contact__info a { display: flex; width: fit-content; max-width: 100%; }
+  .review__more { min-height: 44px; }
+}
+
+@media (max-width: 639px) {
+  .hero__actions .btn--primary,
+  .menu-mobile__cta {
+    flex-shrink: 0;
+    padding-inline: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Sur une seule ligne dès 360 px ; en dessous, le retour à la ligne reste permis */
+@media (min-width: 360px) and (max-width: 639px) {
+  .hero__actions .btn--primary,
+  .menu-mobile__cta { white-space: nowrap; }
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 1024px) {
+  /* Avis : cartes de même hauteur, auteur aligné en bas */
+  .reviews__grid { align-items: stretch; }
+  .review > :nth-last-child(2) { margin-bottom: 1.25rem; }
+  .review__author { margin-top: auto; }
+
+  /* Voile un peu plus dense derrière le chapô */
+  .hero::before {
+    background:
+      linear-gradient(to top, rgb(17 17 24 / 0.96) 0%, rgb(17 17 24 / 0.55) 48%, rgb(17 17 24 / 0.3) 100%),
+      linear-gradient(to right, rgb(17 17 24 / 0.8), rgb(17 17 24 / 0.58) 42%, transparent 76%);
+  }
+}

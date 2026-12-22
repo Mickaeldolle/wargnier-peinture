@@ -25,7 +25,9 @@ export function initCookieSettings() {
 }
 
 export function initCommon() {
-  document.documentElement.classList.add('js');
+  const root = document.documentElement;
+  // Si le repli de la page a déjà tout réaffiché, ne pas re-masquer le contenu.
+  if (!root.hasAttribute('data-js-fallback')) root.classList.add('js');
   initYear();
   initCookieSettings();
 }

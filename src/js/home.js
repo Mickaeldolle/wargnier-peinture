@@ -12,5 +12,7 @@ initCommon();
 initHeader();
 initReviews();
 initReveal();
+// Signale au script inline que l'apparition au défilement est en place.
+document.documentElement.setAttribute('data-js-ready', '');
 initContactForm();
 initSignature();

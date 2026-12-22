@@ -195,10 +195,6 @@ h3 {
   color: var(--color-accent-strong);
 }
 
-.hero__title[data-hero-item] {
-  animation: title-mask 1.1s var(--ease-out) 0.08s both;
-}
-
 .hero__facts {
   border-top-color: rgb(255 255 255 / 0.14);
 }
@@ -236,18 +232,6 @@ h3 {
   .hero__actions .btn {
     width: 100%;
     letter-spacing: 0.07em;
-  }
-}
-
-@keyframes title-mask {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(0.25em);
-  }
-
-  to {
-    clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
-    transform: none;
   }
 }
 
@@ -706,10 +690,6 @@ h3 {
 
   .js [data-reveal] .section-title::after {
     transform: none;
-  }
-
-  .hero__title[data-hero-item] {
-    animation: none;
   }
 
   .point:hover,

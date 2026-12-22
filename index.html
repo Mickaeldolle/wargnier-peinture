@@ -4,7 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // Repli : si le module JS n'a pas démarré après 3 s, les blocs masqués redeviennent visibles.
+    (function (root) {
+      root.classList.add('js');
+      setTimeout(function () {
+        if (root.hasAttribute('data-js-ready')) return;
+        root.classList.remove('js');
+        root.setAttribute('data-js-fallback', '');
+      }, 3000);
+    })(document.documentElement);
+  </script>
 
   <title>Peintre à Reims et Soissons | Travaux de peinture – Wargnier</title>
   <meta name="description"
@@ -241,16 +251,15 @@
           <span class="w" style="--i:0"><span>Peintre</span></span> <span class="w" style="--i:1"><span>en</span></span> <span class="w" style="--i:2"><span>bâtiment</span></span> <span class="hero__place">entre Reims et Soissons</span>
         </h1>
         <p class="hero__lead" data-hero-item>
-          Travaux de peinture intérieure et extérieure, rénovation, rafraîchissement et décoration, sols,
-          papier peint et vitrerie : je vous accompagne du conseil jusqu'aux dernières finitions, avec le soin d'un
-          artisan qui a 15&nbsp;ans de métier.
+          Peinture intérieure et extérieure, rénovation, rafraîchissement et décoration : je vous accompagne du
+          conseil jusqu'aux dernières finitions, avec le soin d'un artisan qui a plus de 15&nbsp;ans d'expérience.
         </p>
         <div class="hero__actions" data-hero-item>
           <a class="btn btn--primary btn--lg" href="#contact">Demander un devis gratuit</a>
           <a class="btn btn--ghost btn--lg" href="#services">Voir les prestations</a>
         </div>
         <ul class="hero__facts" data-hero-item>
-          <li><strong>15 ans</strong> d'expérience</li>
+          <li><strong>+15&nbsp;ans</strong> d'expérience</li>
           <li><strong>Devis</strong> gratuit et sans engagement</li>
           <li><strong>Particuliers</strong> &amp; professionnels</li>
         </ul>
@@ -264,12 +273,12 @@
       <div class="container about__grid">
         <div class="about__intro" data-reveal>
           <p class="eyebrow">L'approche Wargnier Peinture</p>
-          <h2 class="section-title" id="about-title">Peintre en bâtiment : un travail soigné, du premier coup de pinceau à la réception du chantier</h2>
+          <h2 class="section-title" id="about-title">Un travail soigné, du premier coup de pinceau à la réception du chantier</h2>
         </div>
         <div class="about__text" data-reveal>
           <p>
-            Je m'appelle <strong>Gauthier Wargnier</strong>. Depuis plus de 15&nbsp;ans, je mets mon savoir-faire au
-            service des particuliers et des professionnels de la Marne et de l'Aisne, pour créer des espaces à vivre
+            Je m'appelle <strong>Gauthier Wargnier</strong>. Fort de plus de 15&nbsp;ans d'expérience, je mets mon
+            savoir-faire au service des particuliers et des professionnels de la Marne et de l'Aisne, pour créer des espaces à vivre
             qui vous ressemblent.
           </p>
           <p>
@@ -308,7 +317,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Prestations</p>
-          <h2 class="section-title" id="services-title">Travaux de peinture intérieurs et extérieurs, décoration et rénovation</h2>
+          <h2 class="section-title" id="services-title">Peinture, décoration et rénovation, intérieur et extérieur</h2>
           <p class="section-lead">Peinture, sols, papier peint et vitrerie : un seul interlocuteur pour la rénovation, le
             rafraîchissement et la décoration de votre maison, de votre appartement ou de vos locaux professionnels.</p>
         </div>
@@ -434,7 +443,7 @@
             <picture>
               <source type="image/avif" srcset="/img/client-larcher-300.avif">
               <img src="/img/client-larcher-300.webp" width="300" height="100" loading="lazy" decoding="async"
-                alt="Logo Larcher Technologies, client de Wargnier Peinture à Reims">
+                alt="Larcher Technologies">
             </picture>
             <span>Larcher Technologies, Reims</span>
           </li>
@@ -442,7 +451,7 @@
             <picture>
               <source type="image/avif" srcset="/img/client-thevenin-240.avif">
               <img src="/img/client-thevenin-240.webp" width="240" height="240" loading="lazy" decoding="async"
-                alt="Logo Garage Thevenin, client de Wargnier Peinture à Jonchery-sur-Vesle">
+                alt="Garage Thevenin" class="clients__logo--thevenin">
             </picture>
             <span>Garage Thevenin, Jonchery-sur-Vesle</span>
           </li>
@@ -450,7 +459,7 @@
             <picture>
               <source type="image/avif" srcset="/img/client-citya-240.avif">
               <img src="/img/client-citya-240.webp" width="240" height="239" loading="lazy" decoding="async"
-                alt="Logo Citya Immobilier, client de Wargnier Peinture à Reims">
+                alt="Citya Champagne">
             </picture>
             <span>Citya Champagne, Reims</span>
           </li>
@@ -458,7 +467,7 @@
             <picture>
               <source type="image/avif" srcset="/img/client-allianz-300.avif">
               <img src="/img/client-allianz-300.webp" width="300" height="130" loading="lazy" decoding="async"
-                alt="Logo Allianz, agence cliente de Wargnier Peinture à Soissons">
+                alt="Allianz">
             </picture>
             <span>Agence Allianz, Soissons</span>
           </li>
@@ -514,7 +523,7 @@
       <div class="container zone__grid">
         <div data-reveal>
           <p class="eyebrow">Zone d'intervention</p>
-          <h2 class="section-title" id="zone-title">Votre peintre à Reims, à Soissons et entre les deux</h2>
+          <h2 class="section-title" id="zone-title">Votre peintre entre Reims et Soissons</h2>
           <p>
             Basé à <strong>Saint-Gilles</strong>, à deux pas de <strong>Fismes</strong>, j'interviens chez les
             particuliers et les professionnels entre <strong>Reims</strong> et <strong>Soissons</strong>. Votre
@@ -604,7 +613,7 @@
             <div class="field">
               <label for="phone">Téléphone <span aria-hidden="true">*</span></label>
               <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required
-                pattern="[0-9+().\s\-]{10,20}">
+                pattern="[0-9+\(\).\s\-]{10,20}">
             </div>
             <div class="field">
               <label for="email">E-mail <span aria-hidden="true">*</span></label>
@@ -625,6 +634,8 @@
                 <option>Sols souples / parquet</option>
                 <option>Papier peint / revêtements muraux</option>
                 <option>Vitrerie</option>
+                <option>Rénovation</option>
+                <option>Décoration</option>
                 <option>Autre / plusieurs prestations</option>
               </select>
             </div>
