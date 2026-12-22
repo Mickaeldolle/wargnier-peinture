@@ -13,8 +13,15 @@
         root.classList.remove('js');
         root.setAttribute('data-js-fallback', '');
       }, 3000);
+      // Les modules s'exécutent avant DOMContentLoaded : un formulaire non initialisé
+      // à ce moment-là ne le sera pas, on affiche téléphone et e-mail.
+      document.addEventListener('DOMContentLoaded', function () {
+        var form = document.querySelector('[data-contact-form]');
+        if (form && !form.hasAttribute('data-ready')) form.setAttribute('data-fallback', '');
+      });
     })(document.documentElement);
   </script>
+  <noscript><style>.contact-form__fallback { display: block !important; }</style></noscript>
 
   <title>Peintre à Reims et Soissons | Travaux de peinture – Wargnier</title>
   <meta name="description"
@@ -634,7 +641,7 @@
           </ul>
         </div>
 
-        <form class="contact-form" data-contact-form novalidate data-reveal>
+        <form class="contact-form" data-contact-form data-reveal>
           <div class="field">
             <label for="name">Nom <span aria-hidden="true">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -642,8 +649,7 @@
           <div class="field-row">
             <div class="field">
               <label for="phone">Téléphone <span aria-hidden="true">*</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required
-                pattern="[0-9+\(\).\s\-]{10,20}">
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
             </div>
             <div class="field">
               <label for="email">E-mail <span aria-hidden="true">*</span></label>
@@ -682,7 +688,10 @@
           <p class="contact-form__legal">Les champs marqués d'un * sont obligatoires. Vos coordonnées servent
             uniquement à répondre à votre demande. <a href="/politique-confidentialite.html">Politique de
               confidentialité</a>.</p>
-          <button class="btn btn--primary btn--lg contact-form__submit" type="submit">Envoyer ma demande</button>
+          <button class="btn btn--primary btn--lg contact-form__submit" type="submit" disabled>Envoyer ma demande</button>
+          <p class="contact-form__fallback">Le formulaire est indisponible pour le moment. Appelez-moi au
+            <a href="tel:+33619107375">06&nbsp;19&nbsp;10&nbsp;73&nbsp;75</a> ou écrivez à
+            <a href="mailto:wargnierpeinture51@gmail.com">wargnierpeinture51@gmail.com</a></p>
           <p class="contact-form__status" role="status" aria-live="polite" data-form-status></p>
         </form>
       </div>
