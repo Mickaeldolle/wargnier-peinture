@@ -119,7 +119,7 @@ h3 {
 /* ---------- En-tête ---------- */
 .site-header.is-scrolled,
 .site-header.menu-is-open {
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  background: var(--color-bg);
   color: var(--color-ink);
   box-shadow: 0 1px 0 var(--color-border), 0 10px 30px -18px rgb(0 0 0 / 0.8);
 }

@@ -10,7 +10,7 @@
   color: var(--color-on-dark);
   /* voile sombre en haut de page : garantit la lisibilité sur la photo */
   background: linear-gradient(to bottom, rgb(17 17 27 / 0.6), rgb(17 17 27 / 0));
-  transition: background-color 0.35s, color 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
+  transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
 }
 
 .site-header.is-scrolled,
@@ -18,7 +18,6 @@
   background: color-mix(in srgb, var(--color-bg) 92%, transparent);
   color: var(--color-ink);
   box-shadow: 0 1px 0 var(--color-line), 0 8px 30px -20px rgb(0 0 0 / 0.4);
-  backdrop-filter: saturate(1.4) blur(12px);
 }
 
 .site-header__inner {
