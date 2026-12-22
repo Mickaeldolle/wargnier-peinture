@@ -24,6 +24,13 @@ function initMobileMenu(header) {
   const desktop = window.matchMedia('(min-width: 1024px)');
   let isOpen = false;
 
+  // Menu ouvert : le reste de la page sort de la tabulation et des lecteurs d'écran.
+  const setBackgroundInert = (inert) => {
+    document.querySelectorAll('main, .site-footer, [data-mobile-bar]').forEach((el) => {
+      el.inert = inert;
+    });
+  };
+
   const open = () => {
     isOpen = true;
     menu.hidden = false;
@@ -33,6 +40,7 @@ function initMobileMenu(header) {
     toggle.setAttribute('aria-label', 'Fermer le menu');
     header.classList.add('menu-is-open');
     document.body.classList.add('no-scroll');
+    setBackgroundInert(true);
     menu.querySelector('a')?.focus({ preventScroll: true });
   };
 
@@ -44,6 +52,7 @@ function initMobileMenu(header) {
     toggle.setAttribute('aria-label', 'Ouvrir le menu');
     header.classList.remove('menu-is-open');
     document.body.classList.remove('no-scroll');
+    setBackgroundInert(false);
     const done = () => {
       if (!isOpen) menu.hidden = true;
     };

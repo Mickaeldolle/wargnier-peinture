@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /realisation.html
 
 Sitemap: https://wargnierpeinture.fr/sitemap.xml
